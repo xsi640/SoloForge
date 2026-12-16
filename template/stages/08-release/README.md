@@ -1,25 +1,29 @@
-# 阶段 6：发布阶段
+# 阶段 8：发布阶段
 
 ## 目标
 把开发成果以可交付的方式发布，并确保发布后的状态可验证。
 
 ## 固定文件
 
-阶段 6 输入：
+阶段 8 输入：
 
 ```text
-docs/03-tasks.md
-docs/04-implementation-record.md
-docs/05-test-record.md
+docs/05-tasks.md
+docs/06-implementation-record.md
+docs/07-test-record.md
 ```
 
-阶段 6 输出：
+阶段 8 输出：
 
 ```text
-docs/06-release-notes.md   发布说明、回滚方案与发布后检查清单
+docs/08-release-notes.md   发布说明、回滚方案与发布后检查清单
 ```
 
 编译产物与部署包不是文档，放在项目根目录下的 `deploy/` 中，不放进 `docs/`。
+
+## AI 执行指令
+
+本阶段的交互式执行指令见 [AGENTS.md](AGENTS.md)。AI 应按该文件确认发布计划、准备交付产物、编写发布说明与回滚方案，并在发布后回填验证结果。
 
 ## 人的工作
 - 确认发布内容和发布时间点

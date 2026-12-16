@@ -1,27 +1,31 @@
-# 阶段 5：测试阶段
+# 阶段 7：测试阶段
 
 ## 目标
 确保功能可用，并尽早发现问题。
 
 ## 固定文件
 
-阶段 5 输入：
+阶段 7 输入：
 
 ```text
 docs/01-requirement-analysis.md
-docs/03-tasks.md
-docs/03-api-design.md
-docs/04-implementation-record.md
+docs/05-tasks.md
+docs/05-api-design.md
+docs/06-implementation-record.md
 ```
 
-阶段 5 输出：
+阶段 7 输出：
 
 ```text
-docs/05-test-plan.md     测试计划、功能测试清单与 AI 辅助测试建议
-docs/05-test-record.md   人工测试记录、已修复与待修复问题列表
+docs/07-test-plan.md     测试计划、功能测试清单与 AI 辅助测试建议
+docs/07-test-record.md   人工测试记录、已修复与待修复问题列表
 ```
 
-文件名和路径固定不变，阶段 6 会直接读取这两份文档。
+文件名和路径固定不变，阶段 8 会直接读取这两份文档。
+
+## AI 执行指令
+
+本阶段的交互式执行指令见 [AGENTS.md](AGENTS.md)。AI 应按该文件读取输入、生成测试计划并记录测试结果与缺陷，在人工确认后定稿。
 
 ## 人的工作
 - 制定测试重点和关键路径

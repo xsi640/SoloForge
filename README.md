@@ -26,24 +26,25 @@ SoloForge 的价值在于：
 
 当前仓库中的主要内容如下：
 
-- [template/AI-Development-Framework.md](template/AI-Development-Framework.md)  
-  总框架文档，说明 AI 时代软件开发的总体工作方法、阶段划分、AI 协作方式和关键输出。
-- [template/stages/01-requirement-analysis/README.md](template/stages/01-requirement-analysis/README.md)  
-  阶段 1：需求分析阶段。通过交互式对话把一个想法逐步整理成需求分析文档。
-- [template/stages/02-product-design/README.md](template/stages/02-product-design/README.md)  
-  阶段 2：产品设计阶段，先做 UX 再做 UI。先交互式生成 UX 文档，再建立 UI 设计规范并直接产出设计图（也可只输出设计图提示词）。
-- [template/stages/03-code-design/README.md](template/stages/03-code-design/README.md)  
-  阶段 3：代码设计阶段。先做技术架构选型，再拆解任务并定稿任务文档与 API 文档。
-- [template/stages/04-coding/README.md](template/stages/04-coding/README.md)  
-  阶段 4：代码实现阶段。按已定稿的任务与 API 文档实现代码，记录实现过程并做端到端验证；任务数量较多时先冻结契约、再按模块并行交给多个 AI 子代理。
-- [template/stages/05-testing/README.md](template/stages/05-testing/README.md)  
-  阶段 5：测试阶段模板。
-- [template/stages/06-release/README.md](template/stages/06-release/README.md)  
-  阶段 6：发布阶段模板。
+- [template/AI-Development-Framework.md](template/AI-Development-Framework.md)：总框架文档，说明 AI 时代软件开发的总体工作方法、阶段划分、AI 协作方式和关键输出。
+- [AGENTS.md](AGENTS.md)：AI 协作入口与阶段路由，说明 AI 如何自动发现并执行各阶段指令。
+- [template/stages/01-requirement-analysis/README.md](template/stages/01-requirement-analysis/README.md)：阶段 1：需求分析阶段。通过交互式对话把一个想法逐步整理成需求分析文档。
+- [template/stages/02-ux-design/README.md](template/stages/02-ux-design/README.md)：阶段 2：UX 设计阶段。交互式梳理用户流程、页面职责、页面状态和交互反馈，定稿 UX 文档。
+- [template/stages/03-ui-design/README.md](template/stages/03-ui-design/README.md)：阶段 3：UI 设计阶段。基于已确认的 UX 建立 UI 设计规范，生成页面提示词并直接产出设计图（也可只输出设计图提示词）。
+- [template/stages/04-tech-architecture/README.md](template/stages/04-tech-architecture/README.md)：阶段 4：技术架构选型阶段。对比候选方案并锁定技术栈、分层、模块划分、数据与接口约定。
+- [template/stages/05-task-design/README.md](template/stages/05-task-design/README.md)：阶段 5：任务拆解与文档编写阶段。把架构拆成可执行、可验证的任务，并定稿任务文档与 API 文档。
+- [template/stages/06-coding/README.md](template/stages/06-coding/README.md)：阶段 6：代码实现阶段。按已定稿的任务与 API 文档实现代码，记录实现过程并做端到端验证；任务数量较多时先冻结契约、再按模块并行交给多个 AI 子代理。
+- [template/stages/07-testing/README.md](template/stages/07-testing/README.md)：阶段 7：测试阶段模板。
+- [template/stages/08-release/README.md](template/stages/08-release/README.md)：阶段 8：发布阶段模板。
 
-其中阶段 1、2、3、4 各有一份 `SKILL.md`，是给 AI 执行该阶段用的交互式指令；阶段 4 的 `SKILL.md` 还包含并行实现方式与子代理任务书模板。README 面向人阅读，说明阶段目标、操作步骤和固定产物。阶段 5、6 目前只有 README 模板。
+每个阶段独立放在 `template/stages/` 下的编号文件夹中（`01`、`02`、`03`、`04`、`05`、`06`、`07`、`08`），并统一包含两类文件：
 
-`template/` 只放方法模板，不含任何具体项目的产物。用这套模板推进一个项目时，各阶段的过程文档统一放在该项目根目录下的 `docs/` 目录，直接放在 `docs/` 根层（如 `docs/01-requirement-analysis.md`、`docs/03-tasks.md`、`docs/04-implementation-record.md`），文件名以阶段编号开头；阶段 2B 的设计图放在 `docs/design/` 子目录，文件名以 `UI-###` 编号开头（如 `UI-001-login.png`）；阶段 4 生成的代码放在项目根目录下。
+- `README.md`：面向人阅读，说明阶段目标、操作步骤和固定产物。
+- `AGENTS.md`：面向 AI 的阶段执行指令，支持交互式推进、人工确认门槛、固定输出与阶段约束。阶段 6 的 `AGENTS.md` 还包含并行实现方式，并配套 `templates/agent-task-brief.md` 子代理任务书模板。
+
+根目录的 `AGENTS.md` 是自动入口和阶段路由表；AI 读取目标阶段的 `AGENTS.md` 即可工作，不需要额外的技能加载机制。
+
+`template/` 只放方法模板，不含任何具体项目的产物。用这套模板推进一个项目时，各阶段的过程文档统一放在该项目根目录下的 `docs/` 目录，直接放在 `docs/` 根层（如 `docs/01-requirement-analysis.md`、`docs/05-tasks.md`、`docs/06-implementation-record.md`），文件名以阶段编号开头；阶段 3 的设计图放在 `docs/design/` 子目录，文件名以 `UI-###` 编号开头（如 `UI-001-login.png`）；阶段 6 生成的代码放在项目根目录下。
 
 ## 当前推荐的开发方法
 
@@ -53,26 +54,37 @@ SoloForge 的价值在于：
 - 设定成功标准
 - 审核 AI 生成的 idea 草案
 
-### 2. 产品设计与 UI/UX
-- 明确页面结构、关键功能与交互流程
-- 产出产品设计与 UI/UX 草图说明
-- 确认先做什么、后做什么
+### 2. UX 设计阶段
+- 明确用户角色、核心任务、页面结构和交互流程
+- 梳理分支、异常、返回路径以及页面状态和用户反馈
+- 产出并确认 UX 文档，作为 UI 设计输入
 
-### 3. 代码设计阶段
-- 3A 技术架构选型：输出技术架构文档，锁定技术栈、分层、模块划分与接口约定
-- 3B 任务拆解与文档编写：产出 API 文档与任务文档，用于 AI 并发开发与任务进度跟踪
+### 3. UI 设计阶段
+- 基于已确认的 UX 建立视觉规范和全局设计系统
+- 产出 UI 文档、页面提示词和设计图（或设计图提示词）
+- 保持设计图与页面、状态编号一致
 
-### 4. 代码实现阶段
+### 4. 技术架构选型阶段
+- 对比候选架构方案，锁定技术栈、分层、模块划分与接口约定
+- 明确数据、构建、运行和部署方式
+- 输出并确认技术架构文档
+
+### 5. 任务拆解与文档编写阶段
+- 按模块拆解可独立执行、可验证的任务并明确依赖
+- 产出 API 文档与任务文档，用于 AI 并发开发与任务进度跟踪
+- 文档定稿后才进入编码
+
+### 6. 代码实现阶段
 - 按已定稿的任务文档实现代码，每完成一个任务回填状态
 - 记录实现过程与集成阶段发现的缺陷
 - 真实运行并完成端到端验证
 
-### 5. 测试阶段
+### 7. 测试阶段
 - 制定测试重点和关键路径
 - 让 AI 生成测试用例与辅助建议
 - 进行人工测试与问题修复
 
-### 6. 发布阶段
+### 8. 发布阶段
 - 编译与构建产物
 - 准备部署包
 - 生成发布说明与回滚方案
@@ -83,7 +95,9 @@ SoloForge 的价值在于：
 AI 在这个项目中主要承担：
 
 - 需求拓展与梳理
-- 产品结构与交互说明的生成
+- UX 流程、页面结构与交互说明的生成
+- UI 设计规范、提示词与设计图生成
+- 技术架构方案对比与架构文档生成
 - API 文档草案
 - 任务拆解与并发开发任务的组织
 - 任务进度汇总与状态跟踪
@@ -131,10 +145,13 @@ AI 不承担最终决策，最终判断和责任仍然由人来负责。
 如果你要直接用这个方法，建议按下面顺序推进：
 
 1. 先做需求分析
-2. 再做产品设计与 UI/UX
-3. 然后完成技术架构选型，形成 API 说明和任务文档
-4. 接着按已定稿的文档实现代码，再进入测试
-5. 最后进行发布与复盘
+2. 再做 UX 设计，明确用户流程、页面职责与交互状态
+3. 然后做 UI 设计，形成视觉规范、提示词与设计图
+4. 接着做技术架构选型，锁定技术栈和模块边界
+5. 再做任务拆解与文档编写，定稿任务文档和 API 文档
+6. 按已定稿的文档实现代码
+7. 再进入测试
+8. 最后进行发布与复盘
 
 ## 结论
 
